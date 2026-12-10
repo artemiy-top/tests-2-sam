@@ -16,18 +16,8 @@ export interface Transaction {
 }
 
 export default class Account {
-    private history: Transaction[] = [];
-    private funds = 0;
-
-    /** Текущий баланс. */
-    get balance(): number {
-        return this.funds;
-    }
-
-    /** Копия истории операций. */
-    get transactions(): Transaction[] {
-        return this.history.map((item) => ({ ...item }));
-    }
+    history: Transaction[] = [];
+    funds = 0;
 
     /** Количество операций в истории. */
     get transactionCount(): number {
